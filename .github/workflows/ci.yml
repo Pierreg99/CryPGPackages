@@ -1,0 +1,19 @@
+name: CPG v1 verification
+on: [pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: cpg-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python -m unittest discover -s tests -v
