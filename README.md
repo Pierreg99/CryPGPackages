@@ -20,3 +20,14 @@ python cpg.py install demo.cpg ./demo-installed --public-key trusted.pem --opens
 ```
 
 No production release or signing authority is implied. License decision pending.
+
+## CPG v2 — multi-target extension
+[Multi-platform format](docs/CPG-V2.md) · [Masterclass DE/EN](docs/MASTERCLASS.md)
+One .cpg contains multiple OS/architecture variants, selected by the desktop installer. CPG v1 remains compatible; v2 uses cpg_multi.py and requires a newly authorized signature. Android/iOS/WASM are distribution payloads, not native installer execution.
+```sh
+python cpg_multi.py --openssl /absolute/openssl --public-key publisher.pem pack examples/package.json demo.cpg.unsigned
+# Sign through authorized external signer.
+python cpg_multi.py --openssl /absolute/openssl --public-key publisher.pem verify demo.cpg
+python cpg_multi.py --openssl /absolute/openssl --public-key publisher.pem install demo.cpg /absolute/new-directory
+```
+Both versions are drafts. No auto-run, no production approval.
